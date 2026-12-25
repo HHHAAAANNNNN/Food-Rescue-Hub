@@ -1,12 +1,21 @@
 <!DOCTYPE html>
-<html lang="">
+<html lang="en">
   <head>
     <meta charset="UTF-8">
     <link rel="icon" href="/Food-Rescue-Hub/favicon.ico">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vite App</title>
-    <script type="module" crossorigin src="/Food-Rescue-Hub/assets/index-BhOvqTGs.js"></script>
-    <link rel="stylesheet" crossorigin href="/Food-Rescue-Hub/assets/index-qxDcXFgG.css">
+    <title>NourishHub – Sustainable Food Rescue Platform</title>
+    <script>
+      (function () {
+        var redirect = sessionStorage.getItem('spa_redirect');
+        if (redirect) {
+          sessionStorage.removeItem('spa_redirect');
+          history.replaceState(null, '', redirect);
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/Food-Rescue-Hub/assets/index-CrCUWv5m.js"></script>
+    <link rel="stylesheet" crossorigin href="/Food-Rescue-Hub/assets/index-C9PiH941.css">
   </head>
   <body>
     <div id="app"></div>
