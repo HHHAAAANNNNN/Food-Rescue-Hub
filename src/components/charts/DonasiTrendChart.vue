@@ -1,12 +1,13 @@
 <template>
   <div class="chart-container">
-    <h3>Tren Donasi Bulanan (kg)</h3>
-    <canvas ref="chartCanvas"></canvas>
+    <h3>{{ t('donasiChart.title') }}</h3>
+    <canvas ref="chartCanvas" role="img" :aria-label="t('donasiChart.canvasAriaLabel')"></canvas>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, watch } from 'vue';
+import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
+import { useLanguage } from '@/composables/useLanguage'
 import {
   Chart,
   LineController,
@@ -17,10 +18,9 @@ import {
   Title,
   Tooltip,
   Legend,
-  Filler
-} from 'chart.js';
+  Filler,
+} from 'chart.js'
 
-// Register Chart.js components
 Chart.register(
   LineController,
   LineElement,
@@ -30,51 +30,60 @@ Chart.register(
   Title,
   Tooltip,
   Legend,
-  Filler
-);
+  Filler,
+)
 
 const props = defineProps({
   data: {
     type: Array,
-    required: true
-  }
-});
+    required: true,
+  },
+})
 
-const chartCanvas = ref(null);
-let chartInstance = null;
+const { t, currentLanguage } = useLanguage()
+const chartCanvas = ref(null)
+let chartInstance = null
+
+const monthLabelsByLang = {
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+  id: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun'],
+  ms: ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun'],
+  th: ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.'],
+}
+
+const getMonthLabels = () => monthLabelsByLang[currentLanguage.value] || monthLabelsByLang.en
 
 const createChart = () => {
-  if (!chartCanvas.value) return;
+  if (!chartCanvas.value) return
 
-  const ctx = chartCanvas.value.getContext('2d');
+  const ctx = chartCanvas.value.getContext('2d')
 
-  // Destroy existing chart if any
   if (chartInstance) {
-    chartInstance.destroy();
+    chartInstance.destroy()
   }
 
   chartInstance = new Chart(ctx, {
     type: 'line',
     data: {
-      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun'],
+      labels: getMonthLabels(),
       datasets: [
         {
-          label: 'Donasi (kg)',
-          data: props.data,
-          borderColor: '#10b981',
-          backgroundColor: 'rgba(16, 185, 129, 0.1)',
+          label: t('donasiChart.datasetLabel'),
+          data: [...props.data],
+          borderColor: '#34d399',
+          backgroundColor: 'rgba(16, 185, 129, 0.15)',
           borderWidth: 3,
           fill: true,
           tension: 0.4,
           pointBackgroundColor: '#10b981',
-          pointBorderColor: '#fff',
+          pointBorderColor: '#111827',
           pointBorderWidth: 2,
           pointRadius: 5,
           pointHoverRadius: 7,
-          pointHoverBackgroundColor: '#059669',
+          pointHoverBackgroundColor: '#6ee7b7',
           pointHoverBorderWidth: 3,
-        }
-      ]
+        },
+      ],
     },
     options: {
       responsive: true,
@@ -82,7 +91,7 @@ const createChart = () => {
       aspectRatio: 2.5,
       plugins: {
         legend: {
-          display: false
+          display: false,
         },
         tooltip: {
           backgroundColor: 'rgba(17, 24, 39, 0.95)',
@@ -90,82 +99,108 @@ const createChart = () => {
           borderColor: '#10b981',
           borderWidth: 1,
           titleColor: '#fff',
-          bodyColor: '#fff',
+          bodyColor: '#d1fae5',
           displayColors: false,
           callbacks: {
-            label: function(context) {
-              return `${context.parsed.y} kg`;
-            }
-          }
-        }
+            label(context) {
+              return `${context.parsed.y} kg`
+            },
+          },
+        },
       },
       scales: {
         y: {
           beginAtZero: true,
           grid: {
-            color: 'rgba(229, 231, 235, 0.5)',
-            drawBorder: false
+            color: 'rgba(209, 250, 229, 0.1)',
+            drawBorder: false,
           },
           ticks: {
-            color: '#6b7280',
+            color: '#d1fae5',
             font: {
-              size: 12
+              size: 12,
             },
-            callback: function(value) {
-              return value + ' kg';
-            }
-          }
+            callback(value) {
+              return `${value} kg`
+            },
+          },
         },
         x: {
           grid: {
             display: false,
-            drawBorder: false
+            drawBorder: false,
           },
           ticks: {
-            color: '#6b7280',
+            color: '#d1fae5',
             font: {
-              size: 12
-            }
-          }
-        }
+              size: 12,
+            },
+          },
+        },
       },
       interaction: {
         intersect: false,
-        mode: 'index'
-      }
-    }
-  });
-};
+        mode: 'index',
+      },
+    },
+  })
+}
 
 onMounted(() => {
-  createChart();
-});
+  createChart()
+})
 
-watch(() => props.data, () => {
-  createChart();
-}, { deep: true });
+watch(
+  () => props.data,
+  (newData) => {
+    if (!chartInstance) {
+      createChart()
+      return
+    }
+    chartInstance.data.datasets[0].data = [...newData]
+    chartInstance.update()
+  },
+  { deep: true },
+)
+
+watch(currentLanguage, () => {
+  if (!chartInstance) return
+  chartInstance.data.labels = getMonthLabels()
+  chartInstance.data.datasets[0].label = t('donasiChart.datasetLabel')
+  chartInstance.update()
+})
+
+onBeforeUnmount(() => {
+  if (chartInstance) {
+    chartInstance.destroy()
+    chartInstance = null
+  }
+})
 </script>
 
 <style scoped>
 .chart-container {
-  background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
-  border: 1px solid #e5e7eb;
+  background: rgba(31, 41, 55, 0.75);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(16, 185, 129, 0.25);
   border-radius: 16px;
   padding: 1.5rem;
   margin-top: 2rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  transition: all 0.3s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .chart-container:hover {
-  box-shadow: 0 8px 16px rgba(16, 185, 129, 0.1);
+  box-shadow: 0 12px 28px rgba(16, 185, 129, 0.15);
   border-color: #10b981;
 }
 
 .chart-container h3 {
   font-size: 1.125rem;
   font-weight: 700;
-  color: #111827;
+  color: #f3f4f6;
   margin: 0 0 1.5rem 0;
   display: flex;
   align-items: center;
@@ -176,7 +211,7 @@ watch(() => props.data, () => {
   content: '';
   width: 4px;
   height: 24px;
-  background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+  background: linear-gradient(180deg, #10b981 0%, #34d399 100%);
   border-radius: 2px;
 }
 

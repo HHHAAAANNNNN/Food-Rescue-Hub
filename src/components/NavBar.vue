@@ -1,161 +1,268 @@
 <template>
-  <nav class="navbar" :class="{ 'scrolled': isScrolled }">
+  <nav class="navbar" :class="{ scrolled: isScrolled }">
     <div class="nav-container">
       <!-- Logo & Brand -->
       <div class="nav-brand">
-        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="32"
+          height="32"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+          ></path>
         </svg>
         <span class="brand-name">NourishHub</span>
       </div>
 
-      <!-- Desktop Menu -->
-      <div class="nav-menu" :class="{ 'active': isMobileMenuOpen }">
-        <a href="#about" class="nav-link" :class="{ 'active': activeSection === 'about' }" @click="handleNavClick">{{ t('navbar.aboutUs') }}</a>
-        <a href="#why-matters" class="nav-link" :class="{ 'active': activeSection === 'why-matters' }" @click="handleNavClick">{{ t('navbar.whyMatters') }}</a>
-        <a href="#chart" class="nav-link" :class="{ 'active': activeSection === 'chart' }" @click="handleNavClick">{{ t('navbar.dataInsights') }}</a>
-        <a href="#how-it-works" class="nav-link" :class="{ 'active': activeSection === 'how-it-works' }" @click="handleNavClick">{{ t('navbar.howItWorks') }}</a>
-        <a href="#sdgs" class="nav-link" :class="{ 'active': activeSection === 'sdgs' }" @click="handleNavClick">{{ t('navbar.sdgsImpact') }}</a>
-        <a href="#regions" class="nav-link" :class="{ 'active': activeSection === 'regions' }" @click="handleNavClick">{{ t('navbar.ourRegions') }}</a>
+      <!-- Navigation Menu (Desktop + Mobile Drawer) -->
+      <div id="primary-navigation" class="nav-menu" :class="{ active: isMobileMenuOpen }">
+        <a
+          href="#about"
+          class="nav-link"
+          :class="{ active: activeSection === 'about' }"
+          @click="handleNavClick"
+          >{{ t('navbar.aboutUs') }}</a
+        >
+        <a
+          href="#why-matters"
+          class="nav-link"
+          :class="{ active: activeSection === 'why-matters' }"
+          @click="handleNavClick"
+          >{{ t('navbar.whyMatters') }}</a
+        >
+        <a
+          href="#chart"
+          class="nav-link"
+          :class="{ active: activeSection === 'chart' }"
+          @click="handleNavClick"
+          >{{ t('navbar.dataInsights') }}</a
+        >
+        <a
+          href="#how-it-works"
+          class="nav-link"
+          :class="{ active: activeSection === 'how-it-works' }"
+          @click="handleNavClick"
+          >{{ t('navbar.howItWorks') }}</a
+        >
+        <a
+          href="#sdgs"
+          class="nav-link"
+          :class="{ active: activeSection === 'sdgs' }"
+          @click="handleNavClick"
+          >{{ t('navbar.sdgsImpact') }}</a
+        >
+        <a
+          href="#regions"
+          class="nav-link"
+          :class="{ active: activeSection === 'regions' }"
+          @click="handleNavClick"
+          >{{ t('navbar.ourRegions') }}</a
+        >
+
+        <div class="mobile-actions">
+          <div class="mobile-lang-row">
+            <button
+              v-for="lang in languages"
+              :key="lang.code"
+              type="button"
+              class="mobile-lang-btn"
+              :class="{ active: currentLanguage === lang.code }"
+              @click="selectLanguage(lang.code)"
+            >
+              <span>{{ lang.flag }}</span>
+              <span>{{ lang.code.toUpperCase() }}</span>
+            </button>
+          </div>
+          <button type="button" class="btn-signup mobile-signup" @click="handleSignup">
+            {{ t('navbar.signUpCommunity') }}
+          </button>
+        </div>
       </div>
 
-      <!-- CTA Button -->
+      <!-- Desktop CTA & Language Selector -->
       <div class="nav-actions">
-        <!-- Language Selector -->
-        <div class="language-selector" @click="toggleLanguageDropdown">
-          <button class="btn-language">
+        <div ref="languageSelectorRef" class="language-selector">
+          <button
+            type="button"
+            class="btn-language"
+            :aria-expanded="isLanguageDropdownOpen"
+            aria-haspopup="listbox"
+            @click="toggleLanguageDropdown"
+          >
             <span class="flag">{{ getCurrentLanguage.flag }}</span>
             <span class="lang-code">{{ getCurrentLanguage.code.toUpperCase() }}</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chevron" :class="{ 'open': isLanguageDropdownOpen }">
-              <path d="m6 9 6 6 6-6"/>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="chevron"
+              :class="{ open: isLanguageDropdownOpen }"
+            >
+              <path d="m6 9 6 6 6-6" />
             </svg>
           </button>
-          <div class="language-dropdown" v-if="isLanguageDropdownOpen">
-            <button 
-              v-for="lang in languages" 
+          <div class="language-dropdown" role="listbox" v-if="isLanguageDropdownOpen">
+            <button
+              v-for="lang in languages"
               :key="lang.code"
+              type="button"
+              role="option"
+              :aria-selected="currentLanguage === lang.code"
               class="lang-option"
-              :class="{ 'active': currentLanguage === lang.code }"
-              @click.stop="selectLanguage(lang.code)"
+              :class="{ active: currentLanguage === lang.code }"
+              @click="selectLanguage(lang.code)"
             >
               <span class="flag">{{ lang.flag }}</span>
               <span class="lang-name">{{ lang.name }}</span>
-              <svg v-if="currentLanguage === lang.code" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 6 9 17l-5-5"/>
+              <svg
+                v-if="currentLanguage === lang.code"
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M20 6 9 17l-5-5" />
               </svg>
             </button>
           </div>
         </div>
 
-        <button class="btn-signup" @click="handleSignup">
+        <button type="button" class="btn-signup" @click="handleSignup">
           {{ t('navbar.signUpCommunity') }}
         </button>
       </div>
 
       <!-- Mobile Menu Toggle -->
-      <button class="mobile-toggle" @click="toggleMobileMenu" aria-label="Toggle menu">
-        <span class="hamburger" :class="{ 'active': isMobileMenuOpen }"></span>
+      <button
+        type="button"
+        class="mobile-toggle"
+        :aria-expanded="isMobileMenuOpen"
+        aria-controls="primary-navigation"
+        aria-label="Toggle menu"
+        @click="toggleMobileMenu"
+      >
+        <span class="hamburger" :class="{ active: isMobileMenuOpen }"></span>
       </button>
     </div>
   </nav>
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue';
-import { useLanguage } from '@/composables/useLanguage';
+import { ref, onMounted, onUnmounted } from 'vue'
+import { useLanguage } from '@/composables/useLanguage'
 
-const { currentLanguage, languages, setLanguage, getCurrentLanguage, t, initLanguage } = useLanguage();
+const emit = defineEmits(['open-signup'])
+const { currentLanguage, languages, setLanguage, getCurrentLanguage, t } = useLanguage()
 
-const isScrolled = ref(false);
-const isMobileMenuOpen = ref(false);
-const activeSection = ref('');
-const isLanguageDropdownOpen = ref(false);
+const isScrolled = ref(false)
+const isMobileMenuOpen = ref(false)
+const activeSection = ref('')
+const isLanguageDropdownOpen = ref(false)
+const languageSelectorRef = ref(null)
 
 const handleScroll = () => {
-  isScrolled.value = window.scrollY > 50;
-  
-  // Update active section based on scroll position
-  const sections = ['about', 'why-matters', 'chart', 'how-it-works', 'sdgs', 'regions'];
-  const scrollPosition = window.scrollY + 100;
-  
+  isScrolled.value = window.scrollY > 50
+
+  const sections = ['about', 'why-matters', 'chart', 'how-it-works', 'sdgs', 'regions']
+  const scrollPosition = window.scrollY + 100
+
   for (const sectionId of sections) {
-    const section = document.getElementById(sectionId);
+    const section = document.getElementById(sectionId)
     if (section) {
-      const sectionTop = section.offsetTop;
-      const sectionHeight = section.offsetHeight;
-      
+      const sectionTop = section.offsetTop
+      const sectionHeight = section.offsetHeight
+
       if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-        activeSection.value = sectionId;
-        break;
+        activeSection.value = sectionId
+        break
       }
     }
   }
-};
+}
 
 const toggleMobileMenu = () => {
-  isMobileMenuOpen.value = !isMobileMenuOpen.value;
-};
+  isMobileMenuOpen.value = !isMobileMenuOpen.value
+}
 
 const closeMobileMenu = () => {
-  isMobileMenuOpen.value = false;
-};
+  isMobileMenuOpen.value = false
+}
 
 const handleNavClick = (event) => {
-  event.preventDefault();
-  closeMobileMenu();
-  
-  const targetId = event.currentTarget.getAttribute('href').substring(1);
-  const targetElement = document.getElementById(targetId);
-  
+  event.preventDefault()
+  closeMobileMenu()
+
+  const targetId = event.currentTarget.getAttribute('href').substring(1)
+  const targetElement = document.getElementById(targetId)
+
   if (targetElement) {
-    const navbarHeight = 80; // Approximate navbar height
-    const elementPosition = targetElement.getBoundingClientRect().top;
-    const offsetPosition = elementPosition + window.pageYOffset - navbarHeight;
-    
+    const navbarHeight = 80
+    const elementPosition = targetElement.getBoundingClientRect().top
+    const offsetPosition = elementPosition + window.pageYOffset - navbarHeight
+
     window.scrollTo({
       top: offsetPosition,
-      behavior: 'smooth'
-    });
+      behavior: 'smooth',
+    })
   }
-};
+}
 
 const handleSignup = () => {
-  // Navigate to signup section or form
-  const signupSection = document.querySelector('#signup');
-  if (signupSection) {
-    signupSection.scrollIntoView({ behavior: 'smooth' });
-  } else {
-    alert('Coming soon! Join the NourishHub community movement.');
-  }
-};
+  closeMobileMenu()
+  emit('open-signup')
+}
 
 const toggleLanguageDropdown = () => {
-  isLanguageDropdownOpen.value = !isLanguageDropdownOpen.value;
-};
+  isLanguageDropdownOpen.value = !isLanguageDropdownOpen.value
+}
 
 const selectLanguage = (langCode) => {
-  setLanguage(langCode);
-  isLanguageDropdownOpen.value = false;
-};
+  setLanguage(langCode)
+  isLanguageDropdownOpen.value = false
+}
 
-// Close language dropdown when clicking outside
 const handleClickOutside = (event) => {
-  const languageSelector = document.querySelector('.language-selector');
-  if (languageSelector && !languageSelector.contains(event.target)) {
-    isLanguageDropdownOpen.value = false;
+  if (languageSelectorRef.value && !languageSelectorRef.value.contains(event.target)) {
+    isLanguageDropdownOpen.value = false
   }
-};
+}
+
+const handleKeydown = (event) => {
+  if (event.key === 'Escape') {
+    isLanguageDropdownOpen.value = false
+    isMobileMenuOpen.value = false
+  }
+}
 
 onMounted(() => {
-  window.addEventListener('scroll', handleScroll);
-  document.addEventListener('click', handleClickOutside);
-  initLanguage();
-});
+  window.addEventListener('scroll', handleScroll)
+  document.addEventListener('click', handleClickOutside)
+  document.addEventListener('keydown', handleKeydown)
+})
 
 onUnmounted(() => {
-  window.removeEventListener('scroll', handleScroll);
-  document.removeEventListener('click', handleClickOutside);
-});
+  window.removeEventListener('scroll', handleScroll)
+  document.removeEventListener('click', handleClickOutside)
+  document.removeEventListener('keydown', handleKeydown)
+})
 </script>
 
 <style scoped>
@@ -222,6 +329,10 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 1.75rem;
+}
+
+.mobile-actions {
+  display: none;
 }
 
 .nav-link {
@@ -497,38 +608,79 @@ onUnmounted(() => {
     position: fixed;
     top: 0;
     right: -100%;
-    width: 70%;
+    width: 75%;
     max-width: 300px;
     height: 100vh;
     background: rgba(17, 24, 39, 0.98);
     flex-direction: column;
     align-items: flex-start;
     padding: 5rem 2rem 2rem;
-    gap: 1.5rem;
-    transition: right 0.3s ease;
+    gap: 1.25rem;
+    overflow-y: auto;
+    visibility: hidden;
+    transition:
+      right 0.3s ease,
+      visibility 0.3s ease;
     box-shadow: -5px 0 20px rgba(0, 0, 0, 0.3);
     border-left: 1px solid rgba(16, 185, 129, 0.3);
   }
 
   .nav-menu.active {
     right: 0;
+    visibility: visible;
   }
 
   .nav-menu .nav-link {
     color: #d1d5db;
     font-size: 1.1rem;
     width: 100%;
-    padding: 0.75rem 0;
+    padding: 0.5rem 0;
   }
 
   .nav-actions {
     display: none;
   }
 
-  .nav-menu.active .btn-signup {
-    display: block;
+  .mobile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
     width: 100%;
     margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(16, 185, 129, 0.2);
+  }
+
+  .mobile-lang-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .mobile-lang-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem 0.25rem;
+    background: rgba(31, 41, 55, 0.8);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: 8px;
+    color: #d1d5db;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .mobile-lang-btn.active {
+    background: rgba(16, 185, 129, 0.25);
+    border-color: #10b981;
+    color: #6ee7b7;
+  }
+
+  .mobile-signup {
+    width: 100%;
   }
 
   .brand-name {

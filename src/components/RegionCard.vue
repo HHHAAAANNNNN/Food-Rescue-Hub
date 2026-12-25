@@ -1,8 +1,18 @@
 <template>
-  <div class="region-card" @click="$emit('click')">
+  <router-link :to="{ name: 'RegionDashboard', params: { id: region.id } }" class="region-card">
     <div class="card-header">
       <div class="icon-wrapper">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
           <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
           <circle cx="12" cy="10" r="3"></circle>
         </svg>
@@ -11,7 +21,17 @@
     </div>
     <p class="description">{{ region.description }}</p>
     <div class="coordinator">
-      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
         <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
         <circle cx="12" cy="7" r="4"></circle>
       </svg>
@@ -30,19 +50,26 @@
     <div class="card-footer">
       <span class="view-detail">{{ t('regionCard.viewDetail') }}</span>
     </div>
-  </div>
+  </router-link>
 </template>
 
 <script setup>
-import { useLanguage } from '@/composables/useLanguage';
+import { useLanguage } from '@/composables/useLanguage'
 
-const { t } = useLanguage();
+const { t } = useLanguage()
 
-defineProps({ region: Object });
+defineProps({
+  region: {
+    type: Object,
+    required: true,
+  },
+})
 </script>
 
 <style scoped>
 .region-card {
+  display: block;
+  text-decoration: none;
   border: 1px solid rgba(16, 185, 129, 0.3);
   border-radius: 16px;
   padding: 1.5rem;

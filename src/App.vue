@@ -1,19 +1,31 @@
 <script setup>
 import { RouterView, useRoute } from 'vue-router'
 import { computed } from 'vue'
+import { useLanguage } from '@/composables/useLanguage'
 
 const route = useRoute()
 const isMainDashboard = computed(() => route.name === 'MainDashboard')
+const { t } = useLanguage()
 </script>
 
 <template>
   <div id="app-container">
-    <!-- Navigation Header -->
+    <!-- Navigation Header (secondary views only) -->
     <header class="app-header" v-if="!isMainDashboard">
       <div class="header-content">
         <div class="logo-section">
           <div class="logo-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
               <path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"></path>
               <path d="m3 9 2.45-4.9A2 2 0 0 1 7.24 3h9.52a2 2 0 0 1 1.8 1.1L21 9"></path>
               <path d="M12 3v6"></path>
@@ -26,7 +38,17 @@ const isMainDashboard = computed(() => route.name === 'MainDashboard')
         </div>
         <nav class="main-nav">
           <router-link to="/" class="nav-link" active-class="active">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
               <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
               <polyline points="9 22 9 12 15 12 15 22"></polyline>
             </svg>
@@ -50,20 +72,20 @@ const isMainDashboard = computed(() => route.name === 'MainDashboard')
       <div class="footer-content">
         <div class="footer-section">
           <h3>NourishHub</h3>
-          <p>Membangun ekosistem pangan berkelanjutan untuk masa depan yang lebih baik.</p>
+          <p>{{ t('footer.tagline') }}</p>
         </div>
         <div class="footer-section">
-          <h4>Kontak</h4>
-          <p>Email: info@nourishhub.com</p>
+          <h4>{{ t('footer.contactHeading') }}</h4>
+          <p>Email: info@nourishhub.example</p>
           <p>Instagram: @nourishhub.id</p>
         </div>
         <div class="footer-section">
-          <h4>Tentang</h4>
-          <p>Platform komunitas untuk mengurangi food waste dan membantu masyarakat yang membutuhkan.</p>
+          <h4>{{ t('footer.aboutHeading') }}</h4>
+          <p>{{ t('footer.aboutText') }}</p>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2025 NourishHub. All rights reserved.</p>
+        <p>&copy; 2026 NourishHub. All rights reserved.</p>
       </div>
     </footer>
   </div>
@@ -74,16 +96,18 @@ const isMainDashboard = computed(() => route.name === 'MainDashboard')
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background: #121212;
 }
 
 /* Header */
 .app-header {
   background: rgba(17, 24, 39, 0.95);
-  border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(16, 185, 129, 0.25);
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
 .header-content {
@@ -115,7 +139,7 @@ const isMainDashboard = computed(() => route.name === 'MainDashboard')
 
 .logo-text {
   text-decoration: none;
-  color: var(--color-text-primary);
+  color: #f9fafb;
 }
 
 .logo-text h1 {
@@ -123,12 +147,12 @@ const isMainDashboard = computed(() => route.name === 'MainDashboard')
   font-weight: 700;
   margin: 0;
   line-height: 1;
-  color: var(--color-text-primary);
+  color: #f9fafb;
 }
 
 .logo-text span {
   font-size: 0.75rem;
-  color: var(--color-text-tertiary);
+  color: #a7f3d0;
 }
 
 .main-nav {
@@ -143,14 +167,14 @@ const isMainDashboard = computed(() => route.name === 'MainDashboard')
   padding: 0.75rem 1.25rem;
   border-radius: 10px;
   text-decoration: none;
-  color: var(--color-text-secondary);
+  color: #d1d5db;
   font-weight: 500;
   transition: all var(--transition-base);
 }
 
 .nav-link:hover {
-  background: var(--color-bg-secondary);
-  color: var(--color-primary);
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
 }
 
 .nav-link.active {
@@ -166,7 +190,9 @@ const isMainDashboard = computed(() => route.name === 'MainDashboard')
 /* Transitions */
 .fade-enter-active,
 .fade-leave-active {
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
 }
 
 .fade-enter-from {
@@ -182,8 +208,7 @@ const isMainDashboard = computed(() => route.name === 'MainDashboard')
 /* Footer */
 .app-footer {
   background: #121212;
-  
-  margin-top: 4rem;
+  border-top: 1px solid rgba(16, 185, 129, 0.15);
 }
 
 .footer-content {

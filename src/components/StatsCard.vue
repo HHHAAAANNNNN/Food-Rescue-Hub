@@ -2,7 +2,17 @@
   <div class="stats-card">
     <div class="icon-container">
       <slot name="icon">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
           <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
         </svg>
       </slot>
@@ -13,13 +23,23 @@
 </template>
 
 <script setup>
-defineProps({ title: String, value: [String, Number] });
+defineProps({
+  title: {
+    type: String,
+    required: true,
+  },
+  value: {
+    type: [String, Number],
+    required: true,
+  },
+})
 </script>
 
 <style scoped>
 .stats-card {
-  background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
-  border: 1px solid #e5e7eb;
+  background: rgba(31, 41, 55, 0.75);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(16, 185, 129, 0.25);
   border-radius: 16px;
   padding: 1.5rem;
   text-align: center;
@@ -47,7 +67,7 @@ defineProps({ title: String, value: [String, Number] });
 
 .stats-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 16px rgba(16, 185, 129, 0.15);
+  box-shadow: 0 12px 24px rgba(16, 185, 129, 0.15);
   border-color: #10b981;
 }
 
@@ -72,7 +92,7 @@ defineProps({ title: String, value: [String, Number] });
 .stats-card h4 {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #6b7280;
+  color: #a7f3d0;
   margin: 0.5rem 0;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -81,10 +101,10 @@ defineProps({ title: String, value: [String, Number] });
 .value {
   font-size: 2rem;
   font-weight: 700;
-  color: #10b981;
+  color: #34d399;
   margin: 0.5rem 0 0;
   line-height: 1;
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  background: linear-gradient(135deg, #34d399 0%, #6ee7b7 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

@@ -15,8 +15,8 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url))
     },
   },
-  // GitHub Pages configuration
-  base: '/Food-Rescue-Hub/',
+  // Root base on Vercel, subpath base on GitHub Pages
+  base: process.env.VERCEL ? '/' : '/Food-Rescue-Hub/',
   build: {
     outDir: 'dist',
     assetsDir: 'assets',

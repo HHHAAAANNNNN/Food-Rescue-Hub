@@ -1,17 +1,27 @@
 <template>
   <div class="main-dashboard">
     <!-- Navbar -->
-    <NavBar />
+    <NavBar @open-signup="openModal('community')" />
 
     <!-- Hero Section with Background Image -->
-    <HeroSection />
+    <HeroSection @open-signup="openModal('community')" />
 
     <!-- Project Profile Section -->
     <section id="about" class="profile-section">
       <div class="hero-content">
         <div class="hero-badges">
           <div class="hero-badge">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
               <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
               <path d="M2 17l10 5 10-5"></path>
               <path d="M2 12l10 5 10-5"></path>
@@ -19,7 +29,17 @@
             <span>{{ t('hero.badge1') }}</span>
           </div>
           <div class="hero-badge">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
               <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
               <circle cx="9" cy="7" r="4"></circle>
               <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
@@ -28,7 +48,17 @@
             <span>{{ t('hero.badge2') }}</span>
           </div>
           <div class="hero-badge">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
               <path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"></path>
               <path d="m3 9 2.45-4.9A2 2 0 0 1 7.24 3h9.52a2 2 0 0 1 1.8 1.1L21 9"></path>
               <path d="M12 3v6"></path>
@@ -36,7 +66,17 @@
             <span>{{ t('hero.badge3') }}</span>
           </div>
           <div class="hero-badge">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
               <circle cx="12" cy="12" r="10"></circle>
               <path d="M12 6v6l4 2"></path>
             </svg>
@@ -46,7 +86,17 @@
         <h1 class="hero-title">{{ t('profile.title') }}</h1>
         <p class="hero-description">{{ t('profile.description') }}</p>
         <blockquote class="hero-vision">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
             <circle cx="12" cy="12" r="10"></circle>
             <path d="M12 16v-4"></path>
             <path d="M12 8h.01"></path>
@@ -55,22 +105,62 @@
         </blockquote>
         <div id="contact" class="hero-contact">
           <a :href="`mailto:${profile.contact?.email}`" class="contact-link">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
               <rect width="20" height="16" x="2" y="4" rx="2"></rect>
               <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
             </svg>
             {{ profile.contact?.email }}
           </a>
-          <a :href="`https://instagram.com/${profile.contact?.instagram?.replace('@', '')}`" target="_blank" class="contact-link">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <a
+            :href="`https://instagram.com/${profile.contact?.instagram?.replace('@', '')}`"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-link"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
               <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
               <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
               <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
             </svg>
             {{ profile.contact?.instagram }}
           </a>
-          <a :href="`https://wa.me/${profile.contact?.whatsapp?.replace(/[^0-9]/g, '')}`" target="_blank" class="contact-link">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <a
+            :href="`https://wa.me/${profile.contact?.whatsapp?.replace(/[^0-9]/g, '')}`"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-link"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
               <path d="M8 10h.01"></path>
               <path d="M12 10h.01"></path>
@@ -84,7 +174,17 @@
         <!-- SDG 2: Zero Hunger -->
         <div class="floating-card card-1 sdg-theme">
           <div class="card-badge">SDG 2</div>
-          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="32"
+            height="32"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
             <path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"></path>
             <path d="m3 9 2.45-4.9A2 2 0 0 1 7.24 3h9.52a2 2 0 0 1 1.8 1.1L21 9"></path>
             <path d="M12 3v6"></path>
@@ -95,7 +195,17 @@
         <!-- SDG 12: Responsible Consumption -->
         <div class="floating-card card-2 sdg-theme">
           <div class="card-badge">SDG 12</div>
-          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="32"
+            height="32"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
             <path d="M3 6h18"></path>
             <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
             <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
@@ -108,7 +218,17 @@
         <!-- SDG 11: Sustainable Cities -->
         <div class="floating-card card-3 sdg-theme">
           <div class="card-badge">SDG 11</div>
-          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="32"
+            height="32"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
             <path d="M3 21h18"></path>
             <path d="M9 8h1"></path>
             <path d="M9 12h1"></path>
@@ -124,7 +244,17 @@
         <!-- SDG 8: Decent Work -->
         <div class="floating-card card-4 sdg-theme">
           <div class="card-badge">SDG 8</div>
-          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="32"
+            height="32"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
             <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
             <circle cx="9" cy="7" r="4"></circle>
             <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
@@ -136,7 +266,17 @@
         <!-- SDG 17: Partnerships -->
         <div class="floating-card card-5 sdg-theme">
           <div class="card-badge">SDG 17</div>
-          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="32"
+            height="32"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
             <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
             <path d="M2 17l10 5 10-5"></path>
             <path d="M2 12l10 5 10-5"></path>
@@ -156,10 +296,10 @@
             {{ t('whyMatters.subtitle1') }}
           </p>
 
-          <p class="section-subtitle">  
+          <p class="section-subtitle">
             {{ t('whyMatters.subtitle2') }}
           </p>
-          
+
           <p class="section-hook">
             {{ t('whyMatters.hook') }}
           </p>
@@ -168,7 +308,17 @@
         <div class="crisis-stats">
           <div class="stat-card urgent">
             <div class="stat-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="40"
+                height="40"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
                 <path d="M3 6h18"></path>
                 <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
                 <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
@@ -183,7 +333,17 @@
 
           <div class="stat-card warning">
             <div class="stat-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="40"
+                height="40"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
                 <circle cx="12" cy="12" r="10"></circle>
                 <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"></path>
                 <path d="M12 18V6"></path>
@@ -196,7 +356,17 @@
 
           <div class="stat-card critical">
             <div class="stat-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="40"
+                height="40"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
                 <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
                 <circle cx="9" cy="7" r="4"></circle>
                 <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
@@ -221,9 +391,21 @@
     <section id="sdgs" class="sdgs-section" v-if="profile.sdgs && profile.sdgs.length > 0">
       <div class="sdgs-header">
         <span class="sdgs-badge">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
             <circle cx="12" cy="12" r="10"></circle>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            <path
+              d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+            ></path>
             <path d="M2 12h20"></path>
           </svg>
           <span>{{ t('sdgs.badge') }}</span>
@@ -235,11 +417,7 @@
         </p>
       </div>
       <div class="sdgs-grid">
-        <SDGCard
-          v-for="sdg in profile.sdgs"
-          :key="sdg.number"
-          :sdg="sdg"
-        />
+        <SDGCard v-for="sdg in profile.sdgs" :key="sdg.number" :sdg="sdg" />
       </div>
     </section>
 
@@ -248,7 +426,17 @@
       <div class="section-header">
         <div>
           <span class="region-badge">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
               <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
               <circle cx="12" cy="10" r="3"></circle>
             </svg>
@@ -261,27 +449,100 @@
           </p>
         </div>
         <div class="region-count">
-          <span class="count">{{ regions.length }}</span>
+          <span class="count">{{ store.filteredRegions.length }}</span>
           <span class="label">{{ t('regions.activeRegions') }}</span>
         </div>
       </div>
-      <div class="region-list-wrapper">
-        <button class="scroll-btn scroll-left" @click="scrollRegions('left')" v-if="showScrollButtons">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m15 18-6-6 6-6"/>
+
+      <div class="region-toolbar">
+        <input
+          v-model="store.searchQuery"
+          type="search"
+          class="region-search"
+          :placeholder="t('regions.searchPlaceholder')"
+          :aria-label="t('regions.searchPlaceholder')"
+        />
+        <div class="filter-chips" role="group" :aria-label="t('regions.allItems')">
+          <button
+            type="button"
+            class="filter-chip"
+            :class="{ active: store.selectedItemFilter === 'all' }"
+            @click="store.selectedItemFilter = 'all'"
+          >
+            {{ t('regions.allItems') }}
+          </button>
+          <button
+            v-for="item in store.availableItems"
+            :key="item"
+            type="button"
+            class="filter-chip"
+            :class="{ active: store.selectedItemFilter === item }"
+            @click="store.selectedItemFilter = item"
+          >
+            {{ item }}
+          </button>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" class="action-btn" @click="openModal('donation')">
+            {{ t('regions.addDonation') }}
+          </button>
+          <button type="button" class="action-btn secondary" @click="openModal('community')">
+            {{ t('regions.registerHub') }}
+          </button>
+        </div>
+      </div>
+
+      <div v-if="store.filteredRegions.length === 0" class="empty-regions">
+        <p>{{ t('regions.emptyFilter') }}</p>
+        <button type="button" class="action-btn" @click="clearRegionFilters">
+          {{ t('regions.clearFilter') }}
+        </button>
+      </div>
+
+      <div v-else class="region-list-wrapper">
+        <button
+          type="button"
+          class="scroll-btn scroll-left"
+          @click="scrollRegions('left')"
+          v-if="showScrollButtons"
+          :aria-label="t('regions.scrollLeft')"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m15 18-6-6 6-6" />
           </svg>
         </button>
         <div class="region-list" ref="regionList">
-          <RegionCard
-            v-for="region in regions"
-            :key="region.id"
-            :region="region"
-            @click="goToRegion(region.id)"
-          />
+          <RegionCard v-for="region in store.filteredRegions" :key="region.id" :region="region" />
         </div>
-        <button class="scroll-btn scroll-right" @click="scrollRegions('right')" v-if="showScrollButtons">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m9 18 6-6-6-6"/>
+        <button
+          type="button"
+          class="scroll-btn scroll-right"
+          @click="scrollRegions('right')"
+          v-if="showScrollButtons"
+          :aria-label="t('regions.scrollRight')"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m9 18 6-6-6-6" />
           </svg>
         </button>
       </div>
@@ -292,10 +553,23 @@
       <div class="cta-container">
         <div class="cta-box">
           <h3>{{ t('cta.title') }}</h3>
-          <p v-html="t('cta.description')"></p>
-          <button class="cta-button" @click="scrollToContact">
+          <p>
+            {{ t('cta.descriptionBefore') }}<strong>{{ t('cta.descriptionHighlight') }}</strong
+            >{{ t('cta.descriptionAfter') }}
+          </p>
+          <button type="button" class="cta-button" @click="openModal('donation')">
             {{ t('cta.button') }}
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
               <path d="M5 12h14"></path>
               <path d="m12 5 7 7-7 7"></path>
             </svg>
@@ -303,6 +577,8 @@
         </div>
       </div>
     </section>
+
+    <RescueActionModal :open="isModalOpen" :initial-tab="modalTab" @close="isModalOpen = false" />
 
     <!-- Loading State -->
     <div v-if="isLoading" class="loading-overlay">
@@ -313,61 +589,78 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from "vue";
-import { getDashboardData } from "@/controllers/dashboardController";
-import RegionCard from "@/components/RegionCard.vue";
-import SDGCard from "@/components/SDGCard.vue";
-import NavBar from "@/components/NavBar.vue";
-import HeroSection from "@/components/HeroSection.vue";
-import FoodWasteChart from "@/components/FoodWasteChart.vue";
-import HowItWorks from "@/components/HowItWorks.vue";
-import { useRouter } from "vue-router";
-import { useLanguage } from "@/composables/useLanguage";
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import RegionCard from '@/components/RegionCard.vue'
+import SDGCard from '@/components/SDGCard.vue'
+import NavBar from '@/components/NavBar.vue'
+import HeroSection from '@/components/HeroSection.vue'
+import FoodWasteChart from '@/components/FoodWasteChart.vue'
+import HowItWorks from '@/components/HowItWorks.vue'
+import RescueActionModal from '@/components/RescueActionModal.vue'
+import { useLanguage } from '@/composables/useLanguage'
+import { useRescueStore } from '@/stores/rescueStore'
 
-const { t } = useLanguage();
-const router = useRouter();
-const profile = ref({});
-const regions = ref([]);
-const isLoading = ref(true);
-const regionList = ref(null);
-const showScrollButtons = ref(false);
+const { t } = useLanguage()
+const store = useRescueStore()
+const profile = store.profile
+const isLoading = ref(false)
+const regionList = ref(null)
+const showScrollButtons = ref(false)
+const isModalOpen = ref(false)
+const modalTab = ref('donation')
+let resizeObserver = null
+
+const openModal = (tab = 'donation') => {
+  modalTab.value = tab
+  isModalOpen.value = true
+}
+
+const clearRegionFilters = () => {
+  store.searchQuery = ''
+  store.selectedItemFilter = 'all'
+}
+
+const updateScrollButtons = () => {
+  if (!regionList.value) {
+    showScrollButtons.value = false
+    return
+  }
+  showScrollButtons.value = regionList.value.scrollWidth > regionList.value.clientWidth
+}
+
+watch(
+  () => store.filteredRegions.length,
+  async () => {
+    await nextTick()
+    updateScrollButtons()
+  },
+)
 
 onMounted(async () => {
-  try {
-    const data = await getDashboardData();
-    profile.value = data.projectProfile || {};
-    regions.value = data.regions || [];
-    
-    // Check if scroll buttons are needed
-    setTimeout(() => {
-      if (regionList.value) {
-        showScrollButtons.value = regionList.value.scrollWidth > regionList.value.clientWidth;
-      }
-    }, 100);
-  } catch (error) {
-    console.error('Error loading dashboard:', error);
-  } finally {
-    isLoading.value = false;
-  }
-});
+  await nextTick()
+  updateScrollButtons()
 
-const goToRegion = (id) => {
-  router.push({ name: "RegionDashboard", params: { id } });
-};
-
-const scrollToContact = () => {
-  const contactSection = document.querySelector('#contact');
-  if (contactSection) {
-    contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (regionList.value && typeof ResizeObserver !== 'undefined') {
+    resizeObserver = new ResizeObserver(updateScrollButtons)
+    resizeObserver.observe(regionList.value)
   }
-};
+  window.addEventListener('resize', updateScrollButtons)
+})
+
+onBeforeUnmount(() => {
+  if (resizeObserver) {
+    resizeObserver.disconnect()
+    resizeObserver = null
+  }
+  window.removeEventListener('resize', updateScrollButtons)
+})
 
 const scrollRegions = (direction) => {
-  if (!regionList.value) return;
-  const scrollAmount = 300;
-  const scrollLeft = direction === 'left' ? -scrollAmount : scrollAmount;
-  regionList.value.scrollBy({ left: scrollLeft, behavior: 'smooth' });
-};
+  if (!regionList.value) return
+  const scrollAmount = 300
+  const scrollLeft = direction === 'left' ? -scrollAmount : scrollAmount
+  regionList.value.scrollBy({ left: scrollLeft, behavior: 'smooth' })
+}
 </script>
 
 <style scoped>
@@ -375,8 +668,7 @@ const scrollRegions = (direction) => {
   min-height: 100vh;
   background: linear-gradient(
     180deg,
-    /* From hero image area - staying dark longer */
-    #111827 15%,
+    /* From hero image area - staying dark longer */ #111827 15%,
     #122529 18%,
     #12282a 21%,
     #132b2b 24%,
@@ -388,9 +680,8 @@ const scrollRegions = (direction) => {
     #163d30 42%,
     #164031 45%,
     #174332 48%,
-    
-    /* Smooth transition to emerald green */
-    #184633 51%,
+
+    /* Smooth transition to emerald green */ #184633 51%,
     #184a34 54%,
     #194d35 57%,
     #1a5136 60%,
@@ -402,9 +693,8 @@ const scrollRegions = (direction) => {
     #1d663c 78%,
     #1d693d 81%,
     #1e6d3e 84%,
-    
-    /* Smooth transition back to dark */
-    #1a6540 86%,
+
+    /* Smooth transition back to dark */ #1a6540 86%,
     #155d3e 88%,
     #10553b 90%,
     #0c4d38 92%,
@@ -473,20 +763,6 @@ const scrollRegions = (direction) => {
   -webkit-text-fill-color: transparent;
   background-clip: text;
   position: relative;
-}
-
-.hero-title::before {
-  content: attr(data-text);
-  position: absolute;
-  left: 0;
-  top: 0;
-  z-index: -1;
-  background: linear-gradient(135deg, #10b981 0%, #34d399 50%, #6ee7b7 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  filter: blur(8px);
-  opacity: 0.3;
 }
 
 .hero-description {
@@ -645,12 +921,13 @@ const scrollRegions = (direction) => {
 .card-5 {
   bottom: 10%;
   left: 50%;
-  transform: translateX(-50%);
+  margin-left: -60px;
   animation-delay: 2.4s;
 }
 
 @keyframes float {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0) rotate(0deg);
   }
   33% {
@@ -955,7 +1232,7 @@ const scrollRegions = (direction) => {
   max-width: 350px;
 }
 
-.sdgs-grid > :nth-child(n+4) {
+.sdgs-grid > :nth-child(n + 4) {
   flex: 0 1 calc(50% - 1rem);
   max-width: 350px;
 }
@@ -1038,6 +1315,105 @@ const scrollRegions = (direction) => {
   opacity: 0.9;
 }
 
+.region-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: rgba(17, 24, 39, 0.6);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  border-radius: 14px;
+}
+
+.region-search {
+  flex: 1 1 240px;
+  padding: 0.65rem 1rem;
+  background: rgba(31, 41, 55, 0.9);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 10px;
+  color: #f9fafb;
+  font-size: 0.9rem;
+}
+
+.region-search::placeholder {
+  color: #9ca3af;
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-chip {
+  padding: 0.45rem 0.9rem;
+  background: rgba(31, 41, 55, 0.85);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 999px;
+  color: #d1d5db;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-chip.active,
+.filter-chip:hover {
+  background: #10b981;
+  border-color: #10b981;
+  color: #ffffff;
+}
+
+.toolbar-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  padding: 0.6rem 1rem;
+  background: #10b981;
+  border: none;
+  border-radius: 10px;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+  background: #059669;
+}
+
+.action-btn.secondary {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: #6ee7b7;
+}
+
+.action-btn.secondary:hover {
+  background: rgba(16, 185, 129, 0.3);
+  color: #ffffff;
+}
+
+.empty-regions {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background: rgba(17, 24, 39, 0.5);
+  border: 1px dashed rgba(16, 185, 129, 0.35);
+  border-radius: 16px;
+  color: #d1d5db;
+}
+
+.empty-regions p {
+  margin: 0 0 1rem;
+}
+
 .region-list-wrapper {
   position: relative;
 }
@@ -1049,7 +1425,7 @@ const scrollRegions = (direction) => {
   scroll-snap-type: x mandatory;
   padding: 1rem 0;
   scrollbar-width: thin;
-  scrollbar-color: #2596be;
+  scrollbar-color: #10b981 rgba(31, 41, 55, 0.5);
 }
 
 .region-list::-webkit-scrollbar {
@@ -1126,7 +1502,9 @@ const scrollRegions = (direction) => {
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes fadeInUp {
@@ -1191,7 +1569,7 @@ const scrollRegions = (direction) => {
   .card-5 {
     bottom: 8%;
     left: 50%;
-    transform: translateX(-50%);
+    margin-left: -50px;
   }
 
   .section-header {
@@ -1249,7 +1627,7 @@ const scrollRegions = (direction) => {
     max-width: 100%;
   }
 
-  .sdgs-grid > :nth-child(n+4) {
+  .sdgs-grid > :nth-child(n + 4) {
     flex: 0 1 100%;
   }
 }
@@ -1260,7 +1638,7 @@ const scrollRegions = (direction) => {
     flex: 0 1 calc(50% - 1rem);
   }
 
-  .sdgs-grid > :nth-child(n+4) {
+  .sdgs-grid > :nth-child(n + 4) {
     flex: 0 1 calc(50% - 1rem);
   }
 }

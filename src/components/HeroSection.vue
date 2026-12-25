@@ -3,7 +3,7 @@
     <div class="hero-background" :style="{ backgroundImage: `url(${heroImage})` }">
       <div class="hero-overlay"></div>
     </div>
-    
+
     <div class="hero-content">
       <div class="hero-text">
         <h1 class="hero-title">
@@ -14,7 +14,17 @@
         </p>
         <div class="hero-cta">
           <button class="btn-primary" @click="handleSignup">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
               <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
               <circle cx="9" cy="7" r="4"></circle>
               <line x1="19" x2="19" y1="8" y2="14"></line>
@@ -23,21 +33,25 @@
             {{ t('heroMain.button') }}
           </button>
         </div>
-        
+
         <!-- Impact Stats -->
         <div class="hero-stats">
           <div class="stat-item">
-            <div class="stat-number">1,200+</div>
+            <div class="stat-number" data-testid="hero-families">
+              {{ store.totalReceivers.toLocaleString() }}+
+            </div>
             <div class="stat-label">{{ t('heroMain.familiesHelped') }}</div>
           </div>
           <div class="stat-divider"></div>
           <div class="stat-item">
-            <div class="stat-number">5,400kg</div>
+            <div class="stat-number" data-testid="hero-rescued">
+              {{ store.totalRescuedKg.toLocaleString() }}kg
+            </div>
             <div class="stat-label">{{ t('heroMain.foodRescued') }}</div>
           </div>
           <div class="stat-divider"></div>
           <div class="stat-item">
-            <div class="stat-number">15+</div>
+            <div class="stat-number" data-testid="hero-regions">{{ store.regions.length }}</div>
             <div class="stat-label">{{ t('heroMain.activeRegions') }}</div>
           </div>
         </div>
@@ -50,20 +64,17 @@
 </template>
 
 <script setup>
-import { useLanguage } from '@/composables/useLanguage';
-import heroImage from '@/assets/NourishHubActor.png';
+import { useLanguage } from '@/composables/useLanguage'
+import { useRescueStore } from '@/stores/rescueStore'
+import heroImage from '@/assets/NourishHubActor.webp'
 
-const { t } = useLanguage();
+const emit = defineEmits(['open-signup'])
+const { t } = useLanguage()
+const store = useRescueStore()
 
 const handleSignup = () => {
-  // Scroll to contact section or show signup form
-  const contactSection = document.querySelector('#contact');
-  if (contactSection) {
-    contactSection.scrollIntoView({ behavior: 'smooth' });
-  } else {
-    alert('Join NourishHub community! Contact us at info@nourishhub.com');
-  }
-};
+  emit('open-signup')
+}
 </script>
 
 <style scoped>

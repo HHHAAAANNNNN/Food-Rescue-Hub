@@ -11,20 +11,27 @@
     "build": "vite build",
     "preview": "vite preview",
     "format": "prettier --write src/",
+    "format:check": "prettier --check src/",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
     "predeploy": "pnpm run build",
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
-    "chart.js": "^4.5.1",
-    "pinia": "^3.0.3",
-    "vue": "^3.5.22",
+    "chart.js": "^4.6.4",
+    "pinia": "^3.0.4",
+    "vue": "^3.5.48",
     "vue-router": "^4.6.3"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^6.0.1",
+    "@playwright/test": "^1.66.1",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "@vue/test-utils": "^2.6.0",
     "gh-pages": "^6.3.0",
+    "happy-dom": "^21.0.4",
     "prettier": "3.6.2",
-    "vite": "^7.1.11",
-    "vite-plugin-vue-devtools": "^8.0.3"
+    "vite": "^7.3.8",
+    "vite-plugin-vue-devtools": "^8.2.1",
+    "vitest": "^5.1.2"
   }
 }
