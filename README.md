@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/HHHAAAANNNNN/Food-Rescue-Hub/actions/workflows/ci.yml/badge.svg)](https://github.com/HHHAAAANNNNN/Food-Rescue-Hub/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10b981.svg)](./LICENSE)
-[![Live Demo](https://img.shields.io/badge/demo-Vercel-059669)](https://food-rescue-hub-omega.vercel.app/)
+[![Live Demo](https://img.shields.io/badge/demo-Vercel-059669)](https://nourishhub.vercel.app/)
 
 NourishHub is a Vue 3 food-rescue dashboard that connects hyperlocal surplus food donors with neighborhood distribution hubs across Indonesia and ASEAN.
 
@@ -10,7 +10,7 @@ NourishHub is a Vue 3 food-rescue dashboard that connects hyperlocal surplus foo
 
 ## Live Demo & Prerequisites
 
-- **Live site (Vercel)**: https://food-rescue-hub-omega.vercel.app/
+- **Live site (Vercel)**: https://nourishhub.vercel.app/
 - **GitHub Pages mirror**: https://hhhaaaannnnn.github.io/Food-Rescue-Hub/
 - **Runtime**: Node.js `^20.19.0` or `>=22.12.0` (`package.json` `engines`) and `pnpm` (`pnpm-lock.yaml`).
 
